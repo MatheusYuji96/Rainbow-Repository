@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Machine</title>
+    <link rel="stylesheet" href="stylemachine.css">
+</head>
+
+<body class="stylebody">
+
+    <h1>Rainbow Machine</h1>
+
+    <div id="radio" style="display: block" class="radio">
+        Escolha Uma Base: <input type="radio" name="base" id="dec">Decimal <input type="radio" name="base"
+            id="bi">Binário <input type="radio" name="base" id="oc">Octal <input type="radio" name="base"
+            id="hex">Hexadecimal <br><br>
+        <button onclick="ir()">Para a Base</button>
+    </div>
+
+    <div id="divDec" style="display: none" class="divDec">
+        Digite um número decimal: <input id="dado_decimo1""><br><br>
+        Digite um número decimal: <input id="dado_decimo2""><br><br>
+        <button onclick="converter()">Converter</button> <button onclick="voltar()">Voltar</button> <br><br>
+    </div>
+
+    <div id="divBin" style="display: none" class="divBin">
+        Digite um número binário: <input id="dado_bin1"><br><br>
+        Digite um número binário: <input id="dado_bin2"><br><br>
+        <button onclick="tornar()">Converter</button> <button onclick="voltar()">Voltar</button> <br><br>
+    </div>
+
+    <div id="divOct" style="display: none" class="divOct">
+        Digite um número octal: <input id="dado_oct1"><br><br>
+        Digite um número octal: <input id="dado_oct2"><br><br>
+        <button onclick="transformar()">Converter</button> <button onclick="voltar()">Voltar</button> <br><br>
+    </div>
+
+    <div id="divHex" style="display: none" class="divHex">
+        Digite um número hexadecimal: <input id="dado_hexa1"><br><br>
+        Digite um número hexadecimal: <input id="dado_hexa2"><br><br>
+        <button onclick="mudar()">Converter</button> <button onclick="voltar()">Voltar</button> <br><br>
+    </div>
+
+    <div id="result" style="display: none" class="result">
+        <h3>Resultado das Conversões</h3>
+        Decimal:
+        <div id="decimal1"></div>
+        <div id="decimal2"></div><br>
+        Binário:
+        <div id="binario1"></div>
+        <div id="binario2"></div><br>
+        Octal:
+        <div id="octal1"></div>
+        <div id="octal2"></div><br>
+        Hexadecimal:
+        <div id="hexadecimal1"></div>
+        <div id="hexadecimal2"></div><br>
+    </div>
+
+    <div id="soma" style="display: none" class="soma">
+        <h3>Soma das Conversões:</h3>
+        Decimal:
+        <div id="decimal"></div><br>
+        Binário:
+        <div id="binario"></div><br>
+        Octal:
+        <div id="octal"></div><br>
+        Hexadecimal:
+        <div id="hexadecimal"></div><br>
+    </div>
+
+</body>
+<script>
+    function ir() {
+        var radioDecimal = dec.checked;
+        var radioBinario = bi.checked;
+        var radioOctal = oc.checked;
+        var radioHexadecimal = hex.checked;
+
+        if (radioDecimal) {
+            radio.style.display = 'none';
+            divDec.style.display = 'block';
+            result.style.display = 'block';
+            soma.style.display = 'block';
+        } else {
+            if (radioBinario) {
+                radio.style.display = 'none';
+                divBin.style.display = 'block';
+                result.style.display = 'block';
+                soma.style.display = 'block';
+            } else {
+                if (radioOctal) {
+                    radio.style.display = 'none';
+                    divOct.style.display = 'block';
+                    result.style.display = 'block';
+                    soma.style.display = 'block';
+                } else {
+                    if (radioHexadecimal) {
+                        radio.style.display = 'none';
+                        divHex.style.display = 'block';
+                        result.style.display = 'block';
+                        soma.style.display = 'block';
+                    }
+                }
+            }
+        }
+    }
+    function voltar(){
+        radio.style.display = 'block';
+        divDec.style.display = 'none';
+        divBin.style.display = 'none';
+        divOct.style.display = 'none';
+        divHex.style.display = 'none';
+        result.style.display = 'none';
+        soma.style.display = 'none';
+        dado_decimo1.value = '';
+        dado_decimo2.value = '';
+        dado_bin1.value = '';
+        dado_bin2.value = '';
+        dado_oct1.value = '';
+        dado_oct2.value = '';
+        dado_hexa1.value = '';
+        dado_hexa2.value = '';
+        decimal.innerHTML = '';
+        decimal1.innerHTML = '';
+        decimal2.innerHTML = '';
+        binario.innerHTML = '';
+        binario1.innerHTML = '';
+        binario2.innerHTML = '';
+        octal.innerHTML = '';
+        octal1.innerHTML = '';
+        octal2.innerHTML = '';
+        hexadecimal.innerHTML = '';
+        hexadecimal1.innerHTML = '';
+        hexadecimal2.innerHTML = '';
+    }
+    function converter() {
+        var decimo1 = Number(dado_decimo1.value);
+        var decimo2 = Number(dado_decimo2.value);
+
+        decimal1.innerHTML = decimo1;
+        decimal2.innerHTML = decimo2;
+        binario1.innerHTML = decimo1.toString(2);
+        binario2.innerHTML = decimo2.toString(2);
+        octal1.innerHTML = decimo1.toString(8);
+        octal2.innerHTML = decimo2.toString(8);
+        hexadecimal1.innerHTML = decimo1.toString(16);
+        hexadecimal2.innerHTML = decimo2.toString(16);
+
+        decimal.innerHTML = decimo1 + decimo2;
+        binario.innerHTML = (decimo1 + decimo2).toString(2);
+        octal.innerHTML = (decimo1 + decimo2).toString(8);
+        hexadecimal.innerHTML = (decimo1 + decimo2).toString(16);
+    }
+    function tornar() {
+        var bin1 = parseInt(dado_bin1.value, 2);
+        var bin2 = parseInt(dado_bin2.value, 2);
+
+        decimal1.innerHTML = bin1.toString();
+        decimal2.innerHTML = bin2.toString();
+        binario1.innerHTML = dado_bin1.value;
+        binario2.innerHTML = dado_bin2.value;
+        octal1.innerHTML = bin1.toString(8);
+        octal2.innerHTML = bin2.toString(8);
+        hexadecimal1.innerHTML = bin1.toString(16);
+        hexadecimal2.innerHTML = bin2.toString(16);
+
+        decimal.innerHTML = (bin1 + bin2).toString();
+        binario.innerHTML = (bin1 + bin2).toString(2);
+        octal.innerHTML = (bin1 + bin2).toString(8);
+        hexadecimal.innerHTML = (bin1 + bin2).toString(16);
+    }
+    function transformar() {
+        var oct1 = parseInt(dado_oct1.value, 8);
+        var oct2 = parseInt(dado_oct2.value, 8);
+
+        decimal1.innerHTML = oct1.toString();
+        decimal2.innerHTML = oct2.toString();
+        binario1.innerHTML = oct1.toString(2);
+        binario2.innerHTML = oct2.toString(2);
+        octal1.innerHTML = dado_oct1.value;
+        octal2.innerHTML = dado_oct2.value;
+        hexadecimal1.innerHTML = oct1.toString(16);
+        hexadecimal2.innerHTML = oct2.toString(16);
+
+        decimal.innerHTML = (oct1 + oct2).toString();
+        binario.innerHTML = (oct1 + oct2).toString(2);
+        octal.innerHTML = (oct1 + oct2).toString(8);
+        hexadecimal.innerHTML = (oct1 + oct2).toString(16);
+    }
+    function mudar() {
+        var hexa1 = parseInt(dado_hexa1.value, 16);
+        var hexa2 = parseInt(dado_hexa2.value, 16);
+
+        decimal1.innerHTML = hexa1.toString();
+        decimal2.innerHTML = hexa2.toString();
+        binario1.innerHTML = hexa1.toString(2);
+        binario2.innerHTML = hexa2.toString(2);
+        octal1.innerHTML = hexa1.toString(8);
+        octal2.innerHTML = hexa2.toString(8);
+        hexadecimal1.innerHTML = dado_hexa1.value;
+        hexadecimal2.innerHTML = dado_hexa2.value;
+
+        decimal.innerHTML = (hexa1 + hexa2).toString();
+        binario.innerHTML = (hexa1 + hexa2).toString(2);
+        octal.innerHTML = (hexa1 + hexa2).toString(8);
+        hexadecimal.innerHTML = (hexa1 + hexa2).toString(16);
+    }
+
+</script>
+
+</html>
